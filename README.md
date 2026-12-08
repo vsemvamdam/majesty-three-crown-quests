@@ -12,6 +12,10 @@ Three single-player scenarios for **Majesty Gold HD** using the original Majesty
 
 ## Play / Установка
 
+Steam Workshop · [The Tax Revolt](https://steamcommunity.com/sharedfiles/filedetails/?id=3853021617) · [The Dragon's Pension](https://steamcommunity.com/sharedfiles/filedetails/?id=3853021259) · [While the Heroes Are Away](https://steamcommunity.com/sharedfiles/filedetails/?id=3853022067)
+
+GitHub · [Download the three quests / Скачать три квеста](https://github.com/vsemvamdam/majesty-three-crown-quests/releases/tag/v1.0.0)
+
 **Steam Workshop.** Subscribe to the quest you want. Choose Play, enter a sovereign name and scroll the campaign map to the upper left. Click the purple star, choose a quest under Downloadable Quests, then load it and start the quest.
 
 **Steam Workshop.** Подпишитесь на нужный сценарий. Нажмите «Играть», введите имя государя и прокрутите карту кампании в верхний левый угол. Нажмите на фиолетовую звезду. В списке «Загруженные задания» выберите сценарий, нажмите «Загрузить задание» и затем «Начать задание».
