@@ -1,0 +1,83 @@
+// Shared by the three standalone quests. Time is simulation time.
+function CQPalace() is agent
+declare
+    list palaces;
+begin
+    palaces = $ListPalaces();
+    return $ListMember(palaces, 1);
+end
+
+function CQPoint(integer x, integer y) is coordinate
+declare
+    coordinate bounds;
+begin
+    bounds = $GetBoardExtents();
+    return $MakeCoord(($GetX(bounds) * x) / 100, ($GetY(bounds) * y) / 100);
+end
+
+function CQNotice(agent palace, coordinate point, string label)
+declare
+begin
+    $MessageFlag(point, label);
+    $LocalChatMessage($GetUnitPlayerNumber(palace), label);
+    $MiniMapAnimation(point, "event_beacon");
+end
+
+function CQAlive(agent unit) is boolean
+declare
+begin
+    if (unit == $NullAgent())
+        return false;
+    if ($IsValidGamePiece(unit) == false)
+        return false;
+    return ($GetAttribute(unit, #ATTRIB_HP) > 0);
+end
+
+function CQVisitors(agent palace, coordinate point, string title, integer radius) is integer
+declare
+    list heroes;
+    agent hero;
+    integer count, distance;
+begin
+    count = 0;
+    $ListObjects(palace, "Hero", -1, heroes, #NoHiddenMap, #MyPlayer);
+    if (title != "any")
+        heroes = $ListTitles(heroes, title);
+    foreach hero in heroes do
+    begin
+        distance = $DistanceBetweenCoords($LocationOf(hero), point);
+        if (distance <= radius)
+        begin
+            count += 1;
+        end
+    end
+    return count;
+end
+
+function CQHome() is agent
+declare
+    agent root;
+begin
+    root = $RetrieveAgent("GplAIRoot");
+    root's "Quest_Number" = 0;
+    $Setup_Quest_Music(root);
+    $AddAttribute(root, "CQTick", "integer", 0);
+    return root;
+end
+
+function CQAttack(agent palace, string kind, coordinate point)
+declare
+    agent raider;
+begin
+    raider = $SpawnUnit(palace, kind, point, #Monster_Player);
+    if (raider != $NullAgent())
+    begin
+        if ($IsRunning(raider's "ActiveScript"))
+            $KillThread(raider's "ActiveScript");
+        raider's "ActiveScript" = $PC_Hunter;
+        raider's "BasicScript" = $PC_Hunter;
+        raider's "BackScript" = $PC_Hunter;
+        raider's "EvaluationScript" = $PC_Hunter_eval_enemies;
+        $NewThread(raider's "ActiveScript", 1200, raider);
+    end
+end

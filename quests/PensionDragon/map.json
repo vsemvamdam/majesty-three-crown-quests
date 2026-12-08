@@ -1,0 +1,113 @@
+{
+  "terrain": "grass",
+  "seed": 4571,
+  "starting_gold": 4800,
+  "map_size": [
+    128,
+    128
+  ],
+  "slot_configs": [
+    {
+      "index": 0,
+      "name": "Human Player",
+      "active": true,
+      "starting_gold": 4800,
+      "sub_items": [
+        0
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Empty",
+      "active": false,
+      "starting_gold": 0,
+      "sub_items": []
+    },
+    {
+      "index": 2,
+      "name": "Empty",
+      "active": false,
+      "starting_gold": 0,
+      "sub_items": []
+    },
+    {
+      "index": 3,
+      "name": "Empty",
+      "active": false,
+      "starting_gold": 0,
+      "sub_items": []
+    },
+    {
+      "index": 4,
+      "name": "Empty",
+      "active": false,
+      "starting_gold": 0,
+      "sub_items": []
+    },
+    {
+      "index": 5,
+      "name": "Empty",
+      "active": false,
+      "starting_gold": 0,
+      "sub_items": []
+    },
+    {
+      "index": 6,
+      "name": "Empty",
+      "active": false,
+      "starting_gold": 0,
+      "sub_items": []
+    },
+    {
+      "index": 7,
+      "name": "Monsters",
+      "active": true,
+      "starting_gold": 0,
+      "sub_items": [
+        1
+      ]
+    }
+  ],
+  "unit_patterns": [
+    {
+      "name": "Home",
+      "entries": [
+        {
+          "id": "ABJ1",
+          "desc": "Royal seat",
+          "cells": "M"
+        },
+        {
+          "id": "ABV1",
+          "desc": "Guild",
+          "cells": "K"
+        },
+        {
+          "id": "ABH1",
+          "desc": "Town services",
+          "cells": "O"
+        }
+      ]
+    },
+    {
+      "name": "Wild",
+      "entries": [
+        {
+          "id": "BBI1",
+          "desc": "Frontier lair",
+          "cells": "M"
+        }
+      ]
+    }
+  ],
+  "force_layout": [
+    {
+      "pattern_idx": 0,
+      "position": "R"
+    },
+    {
+      "pattern_idx": 1,
+      "position": "B"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+/dist/
+/rgs_format.py
+__pycache__/
+*.pyc

@@ -1,0 +1,72 @@
+function HeroesAway()
+declare
+    agent root, palace, healer;
+    coordinate gate;
+begin
+    root = $CQHome();
+    palace = $CQPalace();
+    gate = $GetEntranceLoc(palace);
+    $AddAttribute(root, "CQRelief", "integer", 0);
+    $SpawnUnit(palace, "Ranger", gate);
+    $SpawnUnit(palace, "Rogue", gate);
+    healer = $SpawnUnit(palace, "Healer", gate);
+    $SpecifyName(healer, "CQ_HEALER");
+    $CQNotice(palace, gate, "CQ_RELIEF");
+    root's "VictoryCondition" = $CQHeroesTick;
+    $NewThread(root's "VictoryCondition", 5000);
+end
+
+function CQHeroesTick()
+declare
+    agent root, palace, veteran, messenger;
+    integer t, relief;
+    coordinate road, west;
+begin
+    root = $RetrieveAgent("GplAIRoot");
+    palace = $CQPalace();
+    if (palace == $NullAgent())
+        return;
+    root's "CQTick" += 1;
+    t = root's "CQTick";
+    road = $CQPoint(81, 39);
+    west = $CQPoint(13, 57);
+    if (t == 84)
+    begin
+        messenger = $SpawnUnit(palace, "Ranger", road);
+        $SetAttribute(messenger, #ATTRIB_HP, 8);
+        $CQNotice(palace, road, "CQ_ROAD");
+    end
+    if ((t >= 84) && (t < 144) && (root's "CQRelief" == 0))
+    begin
+        if ($CQVisitors(palace, road, "Healer", 400) > 0)
+        begin
+            root's "CQRelief" = 1;
+            $CQNotice(palace, road, "CQ_SAVED");
+        end
+    end
+    if ((t == 144) && (root's "CQRelief" == 0))
+    begin
+        root's "CQRelief" = 2;
+        $CQNotice(palace, road, "CQ_MISSED");
+    end
+    if ((t % 24) == 0)
+    begin
+        $CQAttack(palace, "Skeleton", west);
+        if (t >= 48)
+            $CQAttack(palace, "Goblin_Fighter", west);
+        if (t >= 120)
+            $CQAttack(palace, "Goblin_Archer", west);
+        if (t >= 168)
+            $CQAttack(palace, "Troll", west);
+    end
+    relief = root's "CQRelief";
+    if (((relief == 1) && (t >= 168)) || (t >= 216))
+    begin
+        $KillThread(root's "VictoryCondition");
+        veteran = $SpawnUnit(palace, "Warrior", $GetEntranceLoc(palace));
+        $SetAttribute(veteran, #ATTRIB_ExperienceLevel, 8);
+        $SpawnUnit(palace, "Paladin", $GetEntranceLoc(palace));
+        $CQNotice(palace, $LocationOf(palace), "CQ_RETURN");
+        $DeclareVictory(palace, veteran);
+    end
+end

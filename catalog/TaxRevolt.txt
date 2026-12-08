@@ -1,0 +1,18 @@
+The Tax Revolt
+Three villages have struck their names from the tax rolls. A troll collects the bridge toll, a tax collector has vanished near the eastern inn, and the goblins are the only watch the last village trusts. Read the three map messages before you spend your first reward.
+
+Restore three villages and keep 3,000 gold for the audit at the end of day 30.
+
+Single-player quest for Majesty Gold HD. Original rules. No other mods required.
+Play > campaign map > purple star in the upper-left corner > Downloadable Quests.
+
+Бунт налогоплательщиков
+Тролль берёт пошлину у моста, сборщик налогов исчез у восточного трактира, а третья деревня доверяет только гоблинскому дозору. Прочитайте три донесения на карте, прежде чем назначать первую награду.
+
+Верните три деревни в казну и сохраните 3000 золотых к проверке в конце 30-го дня.
+
+Одиночный квест для Majesty Gold HD. Правила оригинальной игры. Дополнительные моды не нужны.
+Играть > карта кампании > фиолетовая звезда в верхнем левом углу > Загруженные задания.
+
+Sources / Исходники: https://github.com/vsemvamdam/majesty-three-crown-quests
+Made with OpenAI Codex / Создано с помощью OpenAI Codex.

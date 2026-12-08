@@ -1,0 +1,73 @@
+function PensionDragon()
+declare
+    agent root, palace, dragon;
+    coordinate ridge;
+begin
+    root = $CQHome();
+    palace = $CQPalace();
+    ridge = $CQPoint(52, 16);
+    dragon = $SpawnUnit(palace, "Dragon", ridge, #Monster_Player);
+    $SpecifyName(dragon, "CQ_NAME");
+    $AddAttribute(root, "CQBreach", "integer", 0);
+    $RevealArea(palace, ridge, 230);
+    $PlaceRewardFlag(dragon, $GetUnitPlayerNumber(palace), 1200);
+    $CQNotice(palace, ridge, "CQ_PASS");
+    $SpawnUnit(palace, "Warrior", $GetEntranceLoc(palace));
+    root's "VictoryCondition" = $CQDragonTick;
+    $NewThread(root's "VictoryCondition", 5000, dragon);
+end
+
+function CQDragonTick(agent dragon)
+declare
+    agent root, palace;
+    integer t, breach;
+    coordinate ridge;
+begin
+    root = $RetrieveAgent("GplAIRoot");
+    palace = $CQPalace();
+    if (palace == $NullAgent())
+        return;
+    root's "CQTick" += 1;
+    t = root's "CQTick";
+    ridge = $CQPoint(52, 16);
+    breach = root's "CQBreach";
+    if (breach == 0)
+    begin
+        if ($CQAlive(dragon))
+        begin
+            // The sleeper keeps its normal death script and remains a bounty target.
+            if ($IsRunning(dragon's "ActiveScript"))
+                $SuspendThread(dragon's "ActiveScript");
+            $StopMoving(dragon);
+            if (t == 36)
+                $CQNotice(palace, ridge, "CQ_WATCH");
+            if ((t % 48) == 0)
+                $CQAttack(palace, "Goblin_Archer", ridge);
+        end
+        else
+        begin
+            root's "CQBreach" = t;
+            $CQNotice(palace, ridge, "CQ_BREACH");
+            $CQAttack(palace, "Goblin_Fighter", ridge);
+            $CQAttack(palace, "Goblin_Fighter", ridge);
+        end
+    end
+    else
+    begin
+        if (((t - breach) % 18) == 0)
+        begin
+            $CQNotice(palace, ridge, "CQ_WAVE");
+            $CQAttack(palace, "Goblin_Champion", ridge);
+            $CQAttack(palace, "Goblin_Archer", ridge);
+            if ((t - breach) >= 54)
+                $CQAttack(palace, "Troll", ridge);
+        end
+    end
+    if (t == 180)
+        $CQNotice(palace, $LocationOf(palace), "CQ_LAST");
+    if (t >= 216)
+    begin
+        $KillThread(root's "VictoryCondition");
+        $DeclareVictory(palace);
+    end
+end

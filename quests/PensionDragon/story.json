@@ -1,0 +1,33 @@
+{
+  "difficulty": "Hard",
+  "en_US": {
+    "title": "The Dragon's Pension",
+    "Short": "Hold the palace for 18 days. A bounty on the sleeping dragon puts the northern pass at risk.",
+    "Long": "For decades the old dragon slept above the northern trail. Someone has put a price on its head. Entice your heroes elsewhere with flags, or take the bounty and fortify the palace before the hordes come through.",
+    "strings": {
+      "CQ_NAME": "Old Ember",
+      "CQ_PASS": "Old Ember sleeps here. The 1,200-gold bounty is already on his head. Other rewards can draw heroes away.",
+      "CQ_WATCH": "The northern watch has seen scouts. The dragon still holds back their main force.",
+      "CQ_BREACH": "Old Ember is dead. The scouts have signalled the horde. Fortify the palace!",
+      "CQ_WAVE": "Another raiding party is coming through the pass.",
+      "CQ_LAST": "Three days until the pass closes for winter.",
+      "IDTXT_QUEST_WIN_MESSAGE": "Snow seals the pass. The palace still stands, and the villages will see another spring.",
+      "IDTXT_QUEST_LOSS_MESSAGE": "The palace fell before winter could close the pass."
+    }
+  },
+  "ru_RU": {
+    "title": "Дракон на пенсии",
+    "Short": "Удержите дворец 18 дней. Награда за голову спящего дракона грозит открыть северный перевал.",
+    "Long": "Старый дракон десятилетиями спал над северной дорогой. Теперь за его голову назначена награда. Отвлекайте героев другими флагами или укрепляйте дворец на случай, если перевал останется без стража.",
+    "strings": {
+      "CQ_NAME": "Старый Уголёк",
+      "CQ_PASS": "Старый Уголёк спит здесь. За его голову уже назначено 1200 золотых. Другие флаги могут отвлечь героев.",
+      "CQ_WATCH": "Северный дозор заметил разведчиков. Главные силы по-прежнему боятся дракона.",
+      "CQ_BREACH": "Старый Уголёк пал. Разведчики подали орде сигнал. Укрепляйте дворец!",
+      "CQ_WAVE": "Через перевал идёт новый отряд налётчиков.",
+      "CQ_LAST": "До зимнего закрытия перевала осталось три дня.",
+      "IDTXT_QUEST_WIN_MESSAGE": "Снег закрыл перевал. Дворец выстоял, и деревни встретят весну.",
+      "IDTXT_QUEST_LOSS_MESSAGE": "Дворец пал до того, как зима закрыла перевал."
+    }
+  }
+}

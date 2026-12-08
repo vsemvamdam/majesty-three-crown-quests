@@ -1,0 +1,43 @@
+{
+  "difficulty": "Medium",
+  "en_US": {
+    "title": "The Tax Revolt",
+    "Short": "Restore three villages and keep 3,000 gold for the audit at the end of day 30.",
+    "Long": "Three villages have struck their names from the tax rolls. A troll collects the bridge toll, a tax collector has vanished near the eastern inn, and the goblins are the only watch the last village trusts. Read the three map messages before you spend your first reward.",
+    "strings": {
+      "CQ_TROLL": "Tollkeeper Grum",
+      "CQ_CAMP": "Goblin tollhouse",
+      "CQ_FORD": "Stoneford: defeat Grum. The village will pay 140 gold per day.",
+      "CQ_MILL": "Eastmill: send any hero to the inn to find the missing collector and his 1,800 gold.",
+      "CQ_GREEN": "Watch Green: send a hero to the houses with 500 gold in reserve to hire the goblin watch, or destroy its hovel first for 75 gold a day.",
+      "CQ_TOLL": "Stoneford has reopened. The bridge toll now goes to the crown.",
+      "CQ_FOUND": "The collector was hiding in the cellar. His tax chest holds 1,800 gold.",
+      "CQ_LIBERATED": "The hovel has fallen. Watch Green will pay 75 gold daily.",
+      "CQ_WATCH": "The village watch",
+      "CQ_PACT": "The goblins took 500 gold and swore to guard the village for the crown.",
+      "CQ_AUDIT": "Ten days until the audit. Settle all three accounts and keep 3,000 gold.",
+      "IDTXT_QUEST_WIN_MESSAGE": "The auditor counts the coins twice. Three villages, a balanced ledger, and no arrears.",
+      "IDTXT_QUEST_LOSS_MESSAGE": "The auditor found an unsettled village, an empty treasury, or a fallen palace. The crown appoints another steward."
+    }
+  },
+  "ru_RU": {
+    "title": "Бунт налогоплательщиков",
+    "Short": "Верните три деревни в казну и сохраните 3000 золотых к проверке в конце 30-го дня.",
+    "Long": "Тролль берёт пошлину у моста, сборщик налогов исчез у восточного трактира, а третья деревня доверяет только гоблинскому дозору. Прочитайте три донесения на карте, прежде чем назначать первую награду.",
+    "strings": {
+      "CQ_TROLL": "Сборщик пошлин Грум",
+      "CQ_CAMP": "Гоблинская застава",
+      "CQ_FORD": "Каменный Брод. Победите Грума, и деревня будет платить 140 золотых в день.",
+      "CQ_MILL": "Восточная Мельница. Направьте героя к трактиру, чтобы найти сборщика и его 1800 золотых.",
+      "CQ_GREEN": "Дозорная Слобода. Подведите героя к домам с запасом в 500 золотых, чтобы нанять дозор. Или сначала снесите гоблинскую хижину и получайте 75 золотых в день.",
+      "CQ_TOLL": "Каменный Брод снова открыт. Теперь пошлина идёт в казну.",
+      "CQ_FOUND": "Сборщик прятался в погребе. В его сундуке оказалось 1800 золотых.",
+      "CQ_LIBERATED": "Хижина пала. Слобода согласилась платить по 75 золотых в день.",
+      "CQ_WATCH": "Слободской дозорный",
+      "CQ_PACT": "Гоблины получили 500 золотых и присягнули охранять деревню.",
+      "CQ_AUDIT": "До проверки десять дней. Выполните просьбы трёх деревень и сохраните 3000 золотых.",
+      "IDTXT_QUEST_WIN_MESSAGE": "Ревизор пересчитал монеты дважды. Все три деревни в списке, недоимок нет.",
+      "IDTXT_QUEST_LOSS_MESSAGE": "Ревизор застал нерешённый спор, нехватку золота или разрушенный дворец. Король назначил другого управляющего."
+    }
+  }
+}

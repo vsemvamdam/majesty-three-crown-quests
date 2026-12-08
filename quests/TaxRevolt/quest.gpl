@@ -1,0 +1,113 @@
+// One tick is five seconds. Twelve ticks are one day at normal speed.
+function TaxRevolt()
+declare
+    agent root, palace, troll, camp;
+    coordinate ford, mill, green;
+begin
+    palace = $CQPalace();
+    root = $CQHome();
+    ford = $CQPoint(19, 32);
+    mill = $CQPoint(78, 20);
+    green = $CQPoint(81, 69);
+    $SpawnUnit(palace, "General_Housing", ford, 0, "maxhp");
+    $SpawnUnit(palace, "Inn", mill, 0, "maxhp");
+    $SpawnUnit(palace, "General_Housing", green, 0, "maxhp");
+    troll = $SpawnUnit(palace, "Troll", $CQPoint(21, 33), #Monster_Player);
+    $SpecifyName(troll, "CQ_TROLL");
+    if ($IsRunning(troll's "ActiveScript"))
+        $KillThread(troll's "ActiveScript");
+    troll's "coord_home" = $LocationOf(troll);
+    troll's "Guardian_Mod" = 1;
+    troll's "ActiveScript" = $Guardian;
+    troll's "BasicScript" = $Guardian;
+    troll's "BackScript" = $Guardian;
+    troll's "EvaluationScript" = $Guardian_Eval_Enemies;
+    $NewThread(troll's "ActiveScript", 1200, troll);
+    camp = $SpawnUnit(palace, "Goblin_Hovel", $CQPoint(88, 70), #Monster_Player, "maxhp");
+    $SpecifyName(camp, "CQ_CAMP");
+    $AddAttribute(root, "CQFord", "boolean", false);
+    $AddAttribute(root, "CQMill", "boolean", false);
+    $AddAttribute(root, "CQGreen", "integer", 0);
+    $SpawnUnit(palace, "Ranger", $GetEntranceLoc(palace));
+    $RevealArea(palace, ford, 140);
+    $RevealArea(palace, green, 180);
+    $CQNotice(palace, ford, "CQ_FORD");
+    $CQNotice(palace, mill, "CQ_MILL");
+    $CQNotice(palace, green, "CQ_GREEN");
+    root's "VictoryCondition" = $CQTaxTick;
+    $NewThread(root's "VictoryCondition", 5000, troll, camp);
+end
+
+function CQTaxTick(agent troll, agent camp)
+declare
+    agent root, palace, guard;
+    integer t;
+    coordinate mill, green;
+begin
+    root = $RetrieveAgent("GplAIRoot");
+    palace = $CQPalace();
+    if (palace == $NullAgent())
+        return;
+    root's "CQTick" += 1;
+    t = root's "CQTick";
+    mill = $CQPoint(78, 20);
+    green = $CQPoint(81, 69);
+    if (root's "CQFord" == false)
+    begin
+        if ($CQAlive(troll) == false)
+        begin
+            root's "CQFord" = true;
+            $CQNotice(palace, $CQPoint(19, 32), "CQ_TOLL");
+        end
+    end
+    if (root's "CQMill" == false)
+    begin
+        if ($CQVisitors(palace, mill, "any", 340) > 0)
+        begin
+            root's "CQMill" = true;
+            $SpawnUnit(palace, "Tax_Collector", mill);
+            $AdjustPlayerData(palace, "gold", 1800);
+            $CQNotice(palace, mill, "CQ_FOUND");
+        end
+    end
+    if (root's "CQGreen" == 0)
+    begin
+        if ($CQAlive(camp) == false)
+        begin
+            root's "CQGreen" = 2;
+            $CQNotice(palace, green, "CQ_LIBERATED");
+        end
+        else
+        begin
+            if ($CQVisitors(palace, green, "any", 260) > 0)
+            begin
+                if ($GetPlayerData(palace, "gold") >= 500)
+                begin
+                    root's "CQGreen" = 1;
+                    $AdjustPlayerData(palace, "gold", -500);
+                    $SetUnitPlayerNumber(camp, $GetUnitPlayerNumber(palace));
+                    guard = $SpawnUnit(palace, "Goblin_Fighter", green, 0);
+                    $SpecifyName(guard, "CQ_WATCH");
+                    $CQNotice(palace, green, "CQ_PACT");
+                end
+            end
+        end
+    end
+    if ((t % 12) == 0)
+    begin
+        if (root's "CQFord")
+            $AdjustPlayerData(palace, "gold", 140);
+        if (root's "CQGreen" == 2)
+            $AdjustPlayerData(palace, "gold", 75);
+    end
+    if (t == 240)
+        $CQNotice(palace, $LocationOf(palace), "CQ_AUDIT");
+    if (t >= 360)
+    begin
+        $KillThread(root's "VictoryCondition");
+        if ((root's "CQFord") && (root's "CQMill") && (root's "CQGreen" > 0) && ($GetPlayerData(palace, "gold") >= 3000))
+            $DeclareVictory(palace);
+        else
+            $DeclareLoss(palace);
+    end
+end

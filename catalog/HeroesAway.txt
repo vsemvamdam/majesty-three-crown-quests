@@ -1,0 +1,18 @@
+While the Heroes Are Away
+The veterans left to recover a relic. Two recruits and a healer stayed behind. When the messenger lights the beacon, lure the healer to the eastern road with an exploration flag to bring the expedition home early, or keep her at the palace and weather the longer siege.
+
+Keep the palace standing until the expedition returns. Watch for the messenger on day 8.
+
+Single-player quest for Majesty Gold HD. Original rules. No other mods required.
+Play > campaign map > purple star in the upper-left corner > Downloadable Quests.
+
+Пока герои в походе
+Ветераны ушли за реликвией. Дома остались два новичка и лекарка. Когда гонец зажжёт маяк, попробуйте заманить лекарку на восточную дорогу флагом разведки. Поход закончится раньше. Если оставить её у дворца, осада продлится дольше.
+
+Удерживайте дворец до возвращения экспедиции. На восьмой день ждите гонца.
+
+Одиночный квест для Majesty Gold HD. Правила оригинальной игры. Дополнительные моды не нужны.
+Играть > карта кампании > фиолетовая звезда в верхнем левом углу > Загруженные задания.
+
+Sources / Исходники: https://github.com/vsemvamdam/majesty-three-crown-quests
+Made with OpenAI Codex / Создано с помощью OpenAI Codex.

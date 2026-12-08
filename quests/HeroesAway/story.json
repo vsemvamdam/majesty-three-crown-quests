@@ -1,0 +1,33 @@
+{
+  "difficulty": "Hard",
+  "en_US": {
+    "title": "While the Heroes Are Away",
+    "Short": "Keep the palace standing until the expedition returns. Watch for the messenger on day 8.",
+    "Long": "The veterans left to recover a relic. Two recruits and a healer stayed behind. When the messenger lights the beacon, lure the healer to the eastern road with an exploration flag to bring the expedition home early, or keep her at the palace and weather the longer siege.",
+    "strings": {
+      "CQ_HEALER": "Mara, the road healer",
+      "CQ_RELIEF": "The veterans are away. Hold until the end of day 18. The scouts expect news on day 8.",
+      "CQ_ROAD": "Wounded on the east road. Guide a healer into the marked area before day 13. Put an explore flag just beyond it in the fog.",
+      "CQ_SAVED": "The wounded can march again. The expedition will reach the palace at the end of day 14.",
+      "CQ_MISSED": "The beacon has gone dark. The veterans must take the long road. Hold until the end of day 18.",
+      "CQ_RETURN": "The expedition has returned with the relic. Your watch is over.",
+      "IDTXT_QUEST_WIN_MESSAGE": "The veterans laid the relic on the palace steps. The recruits who held the gate were the first to see it.",
+      "IDTXT_QUEST_LOSS_MESSAGE": "The expedition came home to a ruined palace."
+    }
+  },
+  "ru_RU": {
+    "title": "Пока герои в походе",
+    "Short": "Удерживайте дворец до возвращения экспедиции. На восьмой день ждите гонца.",
+    "Long": "Ветераны ушли за реликвией. Дома остались два новичка и лекарка. Когда гонец зажжёт маяк, попробуйте заманить лекарку на восточную дорогу флагом разведки. Поход закончится раньше. Если оставить её у дворца, осада продлится дольше.",
+    "strings": {
+      "CQ_HEALER": "Мара, дорожная лекарка",
+      "CQ_RELIEF": "Ветераны в походе. Держитесь до конца 18-го дня. Гонца ждут на восьмой день.",
+      "CQ_ROAD": "На восточной дороге раненые. Приведите любую лекарку к отметке до 13-го дня. Поставьте флаг разведки немного дальше, в тумане.",
+      "CQ_SAVED": "Раненые снова могут идти. Отряд вернётся в конце 14-го дня.",
+      "CQ_MISSED": "Костёр погас. Ветераны идут в обход. Продержитесь до конца 18-го дня.",
+      "CQ_RETURN": "Экспедиция вернулась с реликвией. Ваша вахта окончена.",
+      "IDTXT_QUEST_WIN_MESSAGE": "Ветераны положили реликвию на ступени дворца. Первыми её увидели новички, удержавшие ворота.",
+      "IDTXT_QUEST_LOSS_MESSAGE": "Экспедиция вернулась к разрушенному дворцу."
+    }
+  }
+}

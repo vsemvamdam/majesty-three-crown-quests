@@ -1,0 +1,18 @@
+The Dragon's Pension
+For decades the old dragon slept above the northern trail. Someone has put a price on its head. Entice your heroes elsewhere with flags, or take the bounty and fortify the palace before the hordes come through.
+
+Hold the palace for 18 days. A bounty on the sleeping dragon puts the northern pass at risk.
+
+Single-player quest for Majesty Gold HD. Original rules. No other mods required.
+Play > campaign map > purple star in the upper-left corner > Downloadable Quests.
+
+Дракон на пенсии
+Старый дракон десятилетиями спал над северной дорогой. Теперь за его голову назначена награда. Отвлекайте героев другими флагами или укрепляйте дворец на случай, если перевал останется без стража.
+
+Удержите дворец 18 дней. Награда за голову спящего дракона грозит открыть северный перевал.
+
+Одиночный квест для Majesty Gold HD. Правила оригинальной игры. Дополнительные моды не нужны.
+Играть > карта кампании > фиолетовая звезда в верхнем левом углу > Загруженные задания.
+
+Sources / Исходники: https://github.com/vsemvamdam/majesty-three-crown-quests
+Made with OpenAI Codex / Создано с помощью OpenAI Codex.
