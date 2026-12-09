@@ -13,6 +13,3 @@ Play > campaign map > purple star in the upper-left corner > Downloadable Quests
 
 Одиночный квест для Majesty Gold HD. Правила оригинальной игры. Дополнительные моды не нужны.
 Играть > карта кампании > фиолетовая звезда в верхнем левом углу > Загруженные задания.
-
-Sources / Исходники: https://github.com/vsemvamdam/majesty-three-crown-quests
-Made with OpenAI Codex / Создано с помощью OpenAI Codex.

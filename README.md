@@ -38,6 +38,6 @@ Requires Windows, Python 3.10+ and the official `SDK/Gplbcc.exe` supplied with t
 python tools/build.py --sdk "D:\Steam\steamapps\common\Majesty HD\SDK" --map-tool rgs_format.py
 ```
 
-Original quest designs, layouts, texts and scripts created with OpenAI Codex. Built using the Majesty SDK. Majesty belongs to its respective owners.
+Built using the Majesty SDK. Majesty belongs to its respective owners.
 
-Сценарии, схемы карт, тексты и скрипты созданы с помощью OpenAI Codex. Для сборки использован Majesty SDK. Права на Majesty принадлежат правообладателям игры.
+Для сборки использован Majesty SDK. Права на Majesty принадлежат правообладателям игры.
